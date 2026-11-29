@@ -61,6 +61,21 @@ The project demonstrates the following software-engineering, systems, and comput
 
 ## Quick start
 
+### Prerequisites
+
+- Python 3.10 or newer
+- `pip`
+
+It is recommended to create and activate a virtual environment before installing the project dependencies:
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux/macOS
+# source .venv/bin/activate
+```
+
 Install the dependencies:
 
 ```bash
@@ -88,6 +103,10 @@ python main.py --iodir iodir --asm-file input/Code.asm --mode both --report obse
 ```
 
 `--mode` accepts `ss`, `fs`, or `both`. The original RF, DMEM, and performance text files remain in the selected I/O directory for compatibility.
+
+Select a branch-prediction model with `--predictor always-taken`, `--predictor always-not-taken`, `--predictor one-bit`, or `--predictor two-bit`. The default is `always-not-taken`.
+
+When `--report` is provided, the CLI writes a JSON report containing core metrics, predictor statistics, cache configuration and access traces, and five-stage cycle traces. The Streamlit interface can additionally export the same results as CSV or PDF.
 
 ## Cache experiments
 
@@ -173,3 +192,11 @@ python -m compileall -q .
 ```
 
 If the CLI reports that `imem.txt` or `dmem.txt` is missing, pass an `--iodir` containing both files. When using `--asm-file`, only `dmem.txt` is required initially because the assembler generates `imem.txt` there.
+
+## Contributing
+
+When changing the simulator, add or update the smallest set of regression tests that cover the behavior. Run the test suite and syntax check before submitting a change.
+
+## License
+
+No license file is currently included in this repository. Add a license before using or distributing the project if reuse terms are required.
